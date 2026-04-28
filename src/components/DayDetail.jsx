@@ -22,7 +22,7 @@ const DayDetail = () => {
   } = calendarContext;
 
   const filteredEvents = dayDetail.events.filter(event => 
-    eventFilter === 'all' || event.type === eventFilter
+    eventFilter === 'all' || (event.type || 'work') === eventFilter
   );
 
   const fullEvent = (el) => {

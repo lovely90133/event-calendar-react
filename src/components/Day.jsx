@@ -16,7 +16,7 @@ const Day = ({ day: { visible, dayOfMonth, date } }) => {
 
   events.forEach(event => {
     if (date === event.date) {
-      if (eventFilter === 'all' || event.type === eventFilter) {
+      if (eventFilter === 'all' || (event.type || 'work') === eventFilter) {
         todaysEvents.push(event);
       }
     }
