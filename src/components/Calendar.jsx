@@ -4,7 +4,9 @@ import Day from "./Day";
 import DayDetail from "./DayDetail";
 import NewEventSidebar from "./NewEventSidebar";
 import Buttons from "./Buttons";
+import EventFilter from "./EventFilter";
 import { getCurrentDateDispatch, getEventsFromLS } from "../actions/actionCreatorsDispatch"
+import { setEventFilterObj } from "../actions/actionCreatorsObj";
 
 import moment from 'moment';
 
@@ -28,6 +30,11 @@ const Calendar = () => {
   useEffect(() => {
     dispatch(getCurrentDateDispatch(moment().year(), moment().month() + 1, moment().date()));
     dispatch(getEventsFromLS());
+    
+    const savedFilter = localStorage.getItem('eventFilter');
+    if (savedFilter) {
+      dispatch(setEventFilterObj(savedFilter));
+    }
   }, [dispatch]);
 
   if (
@@ -47,6 +54,7 @@ const Calendar = () => {
         {moment.months(currentMonth - 1)} {currentYear}{" "}
         <Buttons />
       </div>
+      <EventFilter />
       <div className="calendar-table">
         <div className="thead">
           <div>Monday</div>

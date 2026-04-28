@@ -10,7 +10,14 @@ import {
   DELETE_EVENT,
   SET_EVENTS,
   ADD_EVENT_DATE,
+  SET_EVENT_FILTER,
 } from "../actions/actionTypes";
+
+export const EVENT_TYPES = {
+  work: '工作',
+  life: '生活',
+  study: '学习'
+};
 
 const initialState = {
   currentDayOfMonth: null,
@@ -26,6 +33,7 @@ const initialState = {
   newEventSidebarToggled: false,
   editEventSidebarToggled: false,
   eventDate: '',
+  eventFilter: 'all',
 };
 
 export default (state = initialState, action) => {
@@ -90,6 +98,11 @@ export default (state = initialState, action) => {
       return {
         ...state,
         eventDate: action.payload
+      };
+    case SET_EVENT_FILTER:
+      return {
+        ...state,
+        eventFilter: action.payload
       };
     default:
       return state;

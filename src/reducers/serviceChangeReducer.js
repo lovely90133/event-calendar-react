@@ -12,6 +12,7 @@ const initialState = {
     time: "",
     participants: "",
     description: "",
+    type: "work",
 };
 
 export default (state = initialState, action) => {

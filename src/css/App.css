@@ -281,6 +281,18 @@ li {
   color: #e28d1d;
 }
 
+.calendar .calendar-table .tbody .day div span i.event-type-work {
+  color: #e74c3c;
+}
+
+.calendar .calendar-table .tbody .day div span i.event-type-life {
+  color: #27ae60;
+}
+
+.calendar .calendar-table .tbody .day div span i.event-type-study {
+  color: #3498db;
+}
+
 .calendar .calendar-table .tbody .day:hover {
   background-color: rgba(236, 236, 236, 0.6);
   color: #000;
@@ -544,4 +556,83 @@ li {
   .calendar .calendar-table .tbody .day div span {
     font-size: 0.7rem;
   }
+}
+
+.event-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(117, 92, 138, 0.1);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.event-filter .filter-label {
+  font-weight: bold;
+  color: #755c8a;
+  margin-right: 0.5rem;
+}
+
+.event-filter .filter-btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid #755c8a;
+  background-color: #ececec;
+  color: #755c8a;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.event-filter .filter-btn:hover {
+  background-color: #755c8a;
+  color: #ececec;
+}
+
+.event-filter .filter-btn.active {
+  background-color: #755c8a;
+  color: #ececec;
+}
+
+.event-filter .filter-btn:nth-of-type(2).active {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.event-filter .filter-btn:nth-of-type(3).active {
+  background-color: #27ae60;
+  border-color: #27ae60;
+}
+
+.event-filter .filter-btn:nth-of-type(4).active {
+  background-color: #3498db;
+  border-color: #3498db;
+}
+
+.detail-sidebar__events .event-item-type-work {
+  border-left: 4px solid #e74c3c;
+}
+
+.detail-sidebar__events .event-item-type-life {
+  border-left: 4px solid #27ae60;
+}
+
+.detail-sidebar__events .event-item-type-study {
+  border-left: 4px solid #3498db;
+}
+
+.detail-sidebar__events .event-type-work {
+  color: #e74c3c;
+  margin-right: 0.5rem;
+}
+
+.detail-sidebar__events .event-type-life {
+  color: #27ae60;
+  margin-right: 0.5rem;
+}
+
+.detail-sidebar__events .event-type-study {
+  color: #3498db;
+  margin-right: 0.5rem;
 }

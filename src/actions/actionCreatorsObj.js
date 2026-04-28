@@ -12,7 +12,8 @@ import {
   DELETE_EVENT,
   CHANGE_EVENT_FIELD,
   CLEAR_EVENT_FIELD,
-  ADD_EVENT_DATE
+  ADD_EVENT_DATE,
+  SET_EVENT_FILTER,
 } from "./actionTypes";
 
 
@@ -113,4 +114,10 @@ export const clearEventField = () => ({
 export const addEventDate = (date) => ({
   type: ADD_EVENT_DATE,
   payload: date
+})
+
+// Set event filter
+export const setEventFilterObj = (filter) => ({
+  type: SET_EVENT_FILTER,
+  payload: filter
 })

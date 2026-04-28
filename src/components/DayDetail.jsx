@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { deleteEventDispatch } from "../actions/actionCreatorsDispatch";
 import NewEventButton from "./NewEventButton";
 import { editEventSidebarObj, setDayDetailObj, toggleDetailSidebarObj, toggleNewEventSidebarObj } from "../actions/actionCreatorsObj";
+import { EVENT_TYPES } from "../reducers/calendarReducer";
 import moment from 'moment';
 
 
@@ -17,7 +18,12 @@ const DayDetail = () => {
     dayDetail,
     currentMonth,
     currentYear,
+    eventFilter,
   } = calendarContext;
+
+  const filteredEvents = dayDetail.events.filter(event => 
+    eventFilter === 'all' || event.type === eventFilter
+  );
 
   const fullEvent = (el) => {
     el.classList.toggle('active')
@@ -45,11 +51,12 @@ const DayDetail = () => {
       </button>
       <p className="detail-sidebar__date">{`${moment.months(currentMonth - 1)} ${dayDetail.today}, ${currentYear}`}</p>
       <ul className="detail-sidebar__events">
-        {dayDetail.events.map(event => (
+        {filteredEvents.map(event => (
           <li
-            className="event-item"
+            className={`event-item event-item-type-${event.type || 'work'}`}
             onClick={(e) => fullEvent(e.target)}
             key={event.id + event.name}>
+            <i className={`fas fa-star event-type-${event.type || 'work'}`}></i>
             {event.eventName}
 
             <button
@@ -77,6 +84,7 @@ const DayDetail = () => {
             <p className="event-date"><span className="text-bold">Date: </span>{event.date}</p>
             <p className="event-time"><span className="text-bold">Time: </span>{event.time}</p>
             <p className="event-eventName"><span className="text-bold">Event Name: </span> {event.eventName}</p>
+            <p className="event-type"><span className="text-bold">Type: </span>{EVENT_TYPES[event.type] || EVENT_TYPES.work}</p>
             <p className="event-participants"><span className="text-bold">Performer: </span>{event.participants}</p>
             <p className="event-description"><span className="text-bold">Description: </span>{event.description}</p>
           </li>

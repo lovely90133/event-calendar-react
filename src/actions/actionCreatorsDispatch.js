@@ -121,7 +121,7 @@ export const nextMonthDispatch = (state) => (dispatch) => {
 
 
 // Add event
-export const addEventDispatch = (id, eventName, date, time, participants, description, state) => (dispatch) => {
+export const addEventDispatch = (id, eventName, date, time, participants, description, type, state) => (dispatch) => {
 
   console.log(localStorage.getItem("events"))
   //const localStorageElement = JSON.parse(localStorage.getItem("events")).find(el => el.id === id);
@@ -139,7 +139,8 @@ export const addEventDispatch = (id, eventName, date, time, participants, descri
       time: time,
       participants: participants,
       eventName: eventName,
-      description: description
+      description: description,
+      type: type
     }
     const localStorageArr = JSON.parse(localStorage.getItem("events")).filter(e => e.id !== id);
     events = [...localStorageArr, changeEvent]
@@ -150,7 +151,8 @@ export const addEventDispatch = (id, eventName, date, time, participants, descri
       time: time,
       participants: participants,
       eventName: eventName,
-      description: description
+      description: description,
+      type: type
     }
 
     events = [...state.events, newEvent]

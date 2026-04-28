@@ -11,6 +11,7 @@ const NewEventSidebar = () => {
   const [time, setTime] = useState("");
   const [participants, setParticipants] = useState("");
   const [description, setDescription] = useState("");
+  const [type, setType] = useState("work");
 
   const calendarContext = useSelector(state => state.calendarState);
   const eventContext = useSelector(state => state.eventState);
@@ -27,6 +28,7 @@ const NewEventSidebar = () => {
     setTime("");
     setParticipants("");
     setDescription("");
+    setType("work");
   };
 
   const handleChange = evt => {
@@ -38,6 +40,7 @@ const NewEventSidebar = () => {
     if (name === 'time') setTime(value)
     if (name === 'participants') setParticipants(value)
     if (name === 'description') setDescription(value)
+    if (name === 'type') setType(value)
 
     dispatch(changeServiceField(name, value));
   }
@@ -102,6 +105,18 @@ const NewEventSidebar = () => {
       <label htmlFor="new-event-sidebar__reminder">Description</label>
       <EditField onEdited={handleChange} value={sendValue(eventContext.description, description)} type="text" name="description" className="new-event-sidebar__description" />
 
+      <label htmlFor="new-event-sidebar__type">Event Type</label>
+      <select
+        className="new-event-sidebar__type"
+        name="type"
+        value={sendValue(eventContext.type, type)}
+        onChange={handleChange}
+      >
+        <option value="work">工作</option>
+        <option value="life">生活</option>
+        <option value="study">学习</option>
+      </select>
+
       <button
         className="new-event-sidebar__add-btn"
         onClick={() => {
@@ -116,6 +131,7 @@ const NewEventSidebar = () => {
                 eventContext.time,
                 eventContext.participants,
                 eventContext.description,
+                eventContext.type || 'work',
                 calendarContext
               )
             );

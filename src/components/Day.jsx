@@ -9,13 +9,16 @@ const Day = ({ day: { visible, dayOfMonth, date } }) => {
 
   const {
     events,
+    eventFilter,
   } = calendarContext;
 
   let todaysEvents = [];
 
   events.forEach(event => {
     if (date === event.date) {
-      todaysEvents.push(event);
+      if (eventFilter === 'all' || event.type === eventFilter) {
+        todaysEvents.push(event);
+      }
     }
   });
 
@@ -42,7 +45,7 @@ const Day = ({ day: { visible, dayOfMonth, date } }) => {
         {todaysEvents.map((el, index) => (
           <span key={index} el={el}>
             {" "}
-            <i className={`fas fa-star ${el.participants}`}></i>
+            <i className={`fas fa-star event-type-${el.type || 'work'}`}></i>
           </span>
         ))}
       </div>
